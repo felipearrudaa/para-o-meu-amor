@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uma surpresa pra Gi 💗</title>
+  <style>
+    :root {
+      --pink: #f8bfd2;
+      --light: #fff3f7;
+      --deep: #d95f91;
+      --text: #9d496d;
+      --soft: #ffe3ed;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Trebuchet MS", "Arial Rounded MT Bold", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 15%, #ffe5ee 0 7%, transparent 7.5%),
+        radial-gradient(circle at 88% 78%, #ffe5ee 0 9%, transparent 9.5%),
+        linear-gradient(135deg, #fff7fa, var(--pink));
+    }
+
+    body.start-screen {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .decor {
+      position: fixed;
+      pointer-events: none;
+      user-select: none;
+      opacity: .8;
+      animation: float 4s ease-in-out infinite;
+      z-index: 0;
+    }
+    .bow1 { top: 8%; left: 9%; font-size: 3rem; transform: rotate(-15deg); }
+    .bow2 { right: 10%; bottom: 12%; font-size: 3.5rem; animation-delay: 1s; }
+    .heart1 { top: 22%; right: 18%; font-size: 1.8rem; }
+    .heart2 { bottom: 20%; left: 17%; font-size: 2rem; animation-delay: 1.4s; }
+    .sparkle { top: 68%; right: 8%; font-size: 1.5rem; animation-delay: .8s; }
+
+    @keyframes float {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -12px; }
+    }
+
+    .card {
+      width: min(90vw, 470px);
+      min-height: 440px;
+      padding: 34px 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 2px solid rgba(255,255,255,.85);
+      border-radius: 32px;
+      background: rgba(255,255,255,.72);
+      box-shadow: 0 18px 55px rgba(190, 91, 133, .16);
+      backdrop-filter: blur(10px);
+      position: relative;
+      z-index: 1;
+    }
+
+    .kitty {
+      width: 142px;
+      height: 142px;
+      object-fit: contain;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 8px 8px rgba(200, 90, 135, .12));
+    }
+
+    h1 {
+      margin: 4px 0 8px;
+      color: var(--deep);
+      font-size: clamp(2.6rem, 9vw, 3.5rem);
+      letter-spacing: -1.5px;
+    }
+
+    .intro p {
+      margin: 0 0 30px;
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+
+    .button-zone {
+      width: 100%;
+      min-height: 78px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 34px;
+      background: var(--deep);
+      color: white;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: .2px;
+      box-shadow: 0 7px 0 #bd4d7d, 0 12px 22px rgba(190, 77, 125, .2);
+      cursor: pointer;
+      transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+      position: relative;
+      z-index: 2;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      background: #cf5488;
+      box-shadow: 0 9px 0 #bd4d7d, 0 14px 24px rgba(190, 77, 125, .22);
+    }
+    button:active { transform: translateY(4px); box-shadow: 0 3px 0 #bd4d7d; }
+
+    .hint {
+      min-height: 24px;
+      margin-top: 22px;
+      color: #bd7192;
+      font-size: .9rem;
+    }
+
+    /* Segunda página */
+    .memory-page {
+      display: none;
+      width: min(100% - 32px, 980px);
+      margin: 0 auto;
+      padding: 58px 0 70px;
+      position: relative;
+      z-index: 1;
+      animation: appear .8s ease both;
+    }
+    .memory-page.show { display: block; }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-heading {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+    .page-heading .mini-kitty {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+    .page-heading h2 {
+      color: var(--deep);
+      font-size: clamp(2rem, 6vw, 3rem);
+      margin: 0 0 8px;
+    }
+    .page-heading p {
+      margin: 0;
+      color: #b66b8c;
+      font-size: 1rem;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 22px;
+      align-items: center;
+    }
+
+    .photo {
+      background: #fff;
+      padding: 10px 10px 13px;
+      border-radius: 5px;
+      box-shadow: 0 12px 28px rgba(151, 70, 105, .18);
+      transition: transform .25s ease, box-shadow .25s ease;
+      opacity: 0;
+      animation: photoIn .7s ease forwards;
+    }
+    .photo:hover {
+      transform: translateY(-7px) rotate(0deg) scale(1.025) !important;
+      box-shadow: 0 18px 34px rgba(151, 70, 105, .24);
+    }
+    .photo img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      border-radius: 2px;
+      background: #fce8ef;
+    }
+
+    .photo:nth-child(1) { grid-column: span 3; transform: rotate(-3deg); animation-delay: .12s; }
+    .photo:nth-child(1) img { aspect-ratio: 4 / 3; }
+    .photo:nth-child(2) { grid-column: span 3; transform: rotate(2.5deg); animation-delay: .25s; }
+    .photo:nth-child(2) img { aspect-ratio: 3 / 4; }
+    .photo:nth-child(3) { grid-column: 2 / span 2; transform: rotate(2deg); animation-delay: .38s; }
+    .photo:nth-child(3) img { aspect-ratio: 3 / 4; }
+    .photo:nth-child(4) { grid-column: 4 / span 2; transform: rotate(-2.5deg); animation-delay: .5s; }
+    .photo:nth-child(4) img { aspect-ratio: 3 / 4; }
+    .photo:nth-child(5) { grid-column: 2 / span 4; transform: rotate(1deg); animation-delay: .62s; }
+    .photo:nth-child(5) img { aspect-ratio: 16 / 9; }
+
+    @keyframes photoIn {
+      from { opacity: 0; translate: 0 22px; }
+      to { opacity: 1; translate: 0 0; }
+    }
+
+    .message {
+      max-width: 760px;
+      margin: 62px auto 0;
+      padding: clamp(25px, 5vw, 42px);
+      border: 2px solid rgba(255,255,255,.9);
+      border-radius: 28px;
+      background: rgba(255,255,255,.76);
+      box-shadow: 0 16px 42px rgba(190, 91, 133, .13);
+      text-align: center;
+    }
+    .message h3 {
+      color: var(--deep);
+      font-size: 1.7rem;
+      margin: 0 0 20px;
+    }
+    .message p {
+      margin: 0;
+      color: #96506f;
+      font-size: clamp(1rem, 2.5vw, 1.12rem);
+      line-height: 1.9;
+    }
+    .message .end-heart {
+      display: block;
+      margin-top: 22px;
+      font-size: 1.8rem;
+    }
+
+    @media (max-width: 600px) {
+      .card { min-height: 410px; padding: 28px 20px; }
+      .kitty { width: 125px; height: 125px; }
+      .bow1 { left: 4%; font-size: 2.3rem; }
+      .bow2 { right: 4%; font-size: 2.7rem; }
+      .memory-page { width: min(100% - 22px, 500px); padding-top: 42px; }
+      .photo-grid { gap: 13px; }
+      .photo { padding: 7px 7px 9px; }
+      .photo:nth-child(3) { grid-column: 1 / span 3; }
+      .photo:nth-child(4) { grid-column: 4 / span 3; }
+      .photo:nth-child(5) { grid-column: 2 / span 4; }
+      .message { margin-top: 42px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body class="start-screen">
+  <span class="decor bow1">🎀</span>
+  <span class="decor bow2">🎀</span>
+  <span class="decor heart1">♡</span>
+  <span class="decor heart2">♡</span>
+  <span class="decor sparkle">✧</span>
+
+  <main class="card" id="startCard">
+    <section class="intro" id="intro">
+      <img class="kitty" src="hello-kitty.png" alt="Hello Kitty" />
+      <h1>oiii gi 💗</h1>
+      <p>preparei uma coisinha pra você...</p>
+      <div class="button-zone" id="buttonZone">
+        <button id="continueButton" type="button">continuar ♡</button>
+      </div>
+      <div class="hint" id="hint" aria-live="polite">feito com muito carinho 🎀</div>
+    </section>
+  </main>
+
+  <main class="memory-page" id="memoryPage">
+    <header class="page-heading">
+      <div class="mini-kitty">🎀</div>
+      <h2>alguns momentos nossos</h2>
+      <p>um pouquinho do que já vivemos 💗</p>
+    </header>
+
+    <section class="photo-grid" aria-label="Fotos de vocês">
+      <figure class="photo"><img src="foto1.jpg" alt="Foto de vocês juntos, momento divertido" /></figure>
+      <figure class="photo"><img src="foto2.jpg" alt="Selfie de vocês juntos" /></figure>
+      <figure class="photo"><img src="foto3.jpg" alt="Foto de vocês no espelho" /></figure>
+      <figure class="photo"><img src="foto4.jpg" alt="Selfie de vocês" /></figure>
+      <figure class="photo"><img src="foto5.jpg" alt="Foto divertida de vocês juntos" /></figure>
+    </section>
+
+    <section class="message">
+      <h3>e queria te falar uma coisa...</h3>
+      <p>
+        Eu sei que não faz muito tempo que a gente se relaciona, mas eu de verdade gosto muito de você.
+        <br /><br />
+        Eu amo sua companhia. Estar com você me relaxa, me anima e me faz bem de um jeito que talvez eu nem consiga explicar direito.
+        <br /><br />
+        E eu tô fazendo isso porque tive essa ideia e achei do krl KKKKK. Queria fazer alguma coisa diferente pra você, algo que pudesse guardar e lembrar depois.
+        <br /><br />
+        Enfim, espero que goste. ❤️
+      </p>
+      <span class="end-heart">💗</span>
+    </section>
+  </main>
+
+  <script>
+    const button = document.getElementById("continueButton");
+    const hint = document.getElementById("hint");
+    const intro = document.getElementById("intro");
+    const startCard = document.getElementById("startCard");
+    const memoryPage = document.getElementById("memoryPage");
+
+    let attempts = 0;
+    const messages = [
+      "opa, quase KKKKK 💗",
+      "ihhh, tá difícil hein 🎀",
+      "calma que agora vai..."
+    ];
+
+    const positions = [
+      { left: "5%", right: "auto", top: "0", transform: "none" },
+      { left: "auto", right: "5%", top: "0", transform: "none" },
+      { left: "50%", right: "auto", top: "0", transform: "translateX(-50%)" }
+    ];
+
+    button.addEventListener("click", () => {
+      if (attempts < 3) {
+        Object.assign(button.style, positions[attempts]);
+        button.style.position = "absolute";
+        hint.textContent = messages[attempts];
+        attempts++;
+        return;
+      }
+
+      document.body.classList.remove("start-screen");
+      startCard.style.display = "none";
+      memoryPage.classList.add("show");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
